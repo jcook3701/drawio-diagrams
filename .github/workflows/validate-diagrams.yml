@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+---
+name: Validate diagrams
+on:
+  push:
+    branches: [main, develop, 'feat-*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate-diagrams:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run validator regression tests
+        run: python3 -B -m unittest discover -s tests -v
+      - name: Validate editable exports
+        run: python3 -B scripts/validate_diagrams.py
